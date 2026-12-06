@@ -5,7 +5,7 @@ export const SEO_CONFIG = {
   locale: "en_US",
   homeTitle: "unsurf | Developer tools and self-hosted apps",
   homeDescription:
-    "Developer tools and self-hosted apps: dotship, spire, cs-movement and openinventory.",
+    "Developer tools and self-hosted apps: dotship, gauntlet, cs-movement and openinventory.",
   jsonLdContext: "https://schema.org",
   applicationCategory: "DeveloperApplication",
 } as const;
