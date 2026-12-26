@@ -1,8 +1,8 @@
 import { HeroStage } from "./components/hero-stage/hero-stage.component";
 import { ProjectIndex } from "./components/project-index/project-index.component";
 import { PROJECTS } from "./components/project-index/project-index.config";
+import { SiteFooter } from "./components/site-footer/site-footer.component";
 import { SEO_CONFIG } from "./lib/seo/seo.config";
-import { absoluteUrl } from "./lib/seo/seo.utils";
 
 const PROJECTS_JSON_LD = {
   "@context": SEO_CONFIG.jsonLdContext,
@@ -14,7 +14,7 @@ const PROJECTS_JSON_LD = {
       "@type": "SoftwareApplication",
       name: p.name,
       description: p.blurb,
-      url: p.external ? p.href : absoluteUrl(p.href),
+      url: p.href,
       applicationCategory: SEO_CONFIG.applicationCategory,
     },
   })),
@@ -25,9 +25,10 @@ export default function Home() {
     <div className="relative selection:bg-[var(--accent)] selection:text-black">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(PROJECTS_JSON_LD) }} />
       <HeroStage />
-      <div className="px-6 pb-[18vh] pt-[2vh] md:px-10">
+      <div className="relative z-10 pb-[10vh] pt-[2vh]">
         <ProjectIndex />
       </div>
+      <SiteFooter />
     </div>
   );
 }

@@ -24,8 +24,6 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#02060a", colorScheme: "dark" };
 
-const FLAGS = "document.documentElement.classList.add('js')";
-
 const JSON_LD = {
   "@context": SEO_CONFIG.jsonLdContext,
   "@type": "WebSite",
@@ -37,9 +35,6 @@ const JSON_LD = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${martian.variable}`} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: FLAGS }} />
-      </head>
       <body className="antialiased">
         <a className="skip-link" href="#main">
           {SITE_CONFIG.skipLabel}
