@@ -15,5 +15,3 @@ export function pageMetadata({ path, title, description }: PageSeo): Metadata {
     twitter: { card: C.twitterCard, title, description, images: [C.ogImage.url] },
   };
 }
-
-export const absoluteUrl = (path: string): string => new URL(path, SITE_CONFIG.url).toString();
