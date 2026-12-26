@@ -1,63 +1,56 @@
-import Link from "next/link";
+"use client";
+
 import { ArrowUpRight } from "lucide-react";
-import { Reveal } from "../reveal/reveal.component";
+import { useState } from "react";
+import { DecodePicture } from "../decode-picture/decode-picture.component";
 import { PROJECTS, PROJECT_INDEX_CONFIG as C } from "./project-index.config";
 
-const EASE = "ease-[cubic-bezier(.16,1,.3,1)]";
-const CORNERS = ["left-0 top-0", "right-0 top-0", "bottom-0 left-0", "bottom-0 right-0"] as const;
+type ProjectName = (typeof PROJECTS)[number]["name"];
 
+/** Names on the left, one window on the right that decodes whichever project you point at. */
 export function ProjectIndex() {
+  const [selected, setSelected] = useState<ProjectName>(PROJECTS[0].name);
+  const project = PROJECTS.find((p) => p.name === selected) ?? PROJECTS[0];
+
   return (
-    <section id={C.sectionId} aria-labelledby="work-title" className="relative z-10 mx-auto max-w-[88rem]">
+    <section id={C.sectionId} aria-labelledby="work-title" className="px-6 md:px-10">
       <h2 id="work-title" className="sr-only">
         {C.heading}
       </h2>
-      <ul aria-label={C.listLabel} className="m-0 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-2 md:gap-6">
-        {PROJECTS.map((p, i) => {
-          const Wrapper = p.external ? "a" : Link;
-          const extra = p.external ? { target: "_blank", rel: "noreferrer" } : {};
-          return (
-            <Reveal as="li" key={p.name} delayMs={i * C.staggerMs}>
-              <Wrapper
+      <div className="md:grid md:min-h-svh md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-center md:gap-14">
+        <ul className="flex flex-col gap-14 md:gap-0">
+          {PROJECTS.map((p) => (
+            <li key={p.name}>
+              <a
                 href={p.href}
+                target="_blank"
+                rel="noreferrer"
                 data-ripple=""
-                {...extra}
-                className="group relative flex min-h-[15rem] flex-col justify-between overflow-hidden border border-white/15 bg-[#02060a]/15 p-5 outline-none transition-colors duration-500 hover:border-white/70 focus-visible:border-white/70 md:min-h-[17rem] md:p-8"
+                data-selected={p.name === selected}
+                onPointerEnter={() => setSelected(p.name)}
+                onFocus={() => setSelected(p.name)}
+                className="group block outline-offset-8 md:py-5"
               >
-                <span
-                  aria-hidden
-                  className="absolute inset-0 bg-white/[0.06] opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100"
-                />
-                {CORNERS.map((pos) => (
-                  <span
-                    key={pos}
-                    aria-hidden
-                    className={`absolute ${pos} size-2 bg-white/60 transition-colors duration-500 group-hover:bg-white group-focus-visible:bg-white`}
-                  />
-                ))}
-                <div className={`relative flex items-start justify-between font-mono text-xs tracking-[0.2em] text-white/60 transition-colors duration-300`}>
-                  <span aria-hidden>{String(i + 1).padStart(2, "0")}</span>
-                  <ArrowUpRight
-                    aria-hidden
-                    className={`size-6 transition-transform duration-700 ${EASE} group-hover:rotate-45 group-focus-visible:rotate-45 md:size-8`}
-                  />
-                </div>
-                <div className="relative">
-                  <span
-                    className={`block font-display text-[clamp(1.9rem,3.5vw,3.5rem)] font-medium leading-[0.95] tracking-[-0.04em] text-white transition-transform duration-700 ${EASE} group-hover:translate-x-2 group-focus-visible:translate-x-2`}
-                  >
-                    {p.name}
-                  </span>
-                  <span className={`mt-3 block max-w-[28ch] text-sm text-white/70 transition-colors duration-300 md:text-base`}>
-                    {p.blurb}
-                  </span>
-                </div>
-                {p.external ? <span className="sr-only">{C.externalHint}</span> : null}
-              </Wrapper>
-            </Reveal>
-          );
-        })}
-      </ul>
+                <DecodePicture src={p.picture} className="mb-5 aspect-[16/10] w-full border border-white/15 md:hidden" />
+                <span className="block font-display text-[clamp(1.9rem,3.9vw,4rem)] font-medium leading-none tracking-[-0.05em] text-white transition-[color,translate] duration-500 ease-[cubic-bezier(.16,1,.3,1)] md:text-white/60 md:group-data-[selected=true]:translate-x-3 md:group-data-[selected=true]:text-white">
+                  {p.name}
+                </span>
+                <span className="mt-3 block text-[17px] leading-6 text-white/65 transition-[translate] duration-500 ease-[cubic-bezier(.16,1,.3,1)] md:group-data-[selected=true]:translate-x-3">
+                  {p.blurb}
+                  <span className="sr-only"> ({C.externalHint})</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div aria-hidden className="hidden md:block">
+          <DecodePicture key={project.name} src={project.picture} className="aspect-[16/10] max-h-[78svh] w-full border border-white/20" />
+          <p className="mt-4 flex items-center justify-between text-[17px] text-white/65">
+            {new URL(project.href).host}
+            <ArrowUpRight strokeWidth={1.5} className="size-5" />
+          </p>
+        </div>
+      </div>
     </section>
   );
 }

@@ -59,13 +59,13 @@ export function Wordmark() {
   }, [reduced]);
 
   return (
-    <div className="w-full">
+    <div className="w-fit">
       <h1 className="sr-only">{C.accessibleName}</h1>
       <pre
         ref={ref}
         aria-hidden
         suppressHydrationWarning
-        className="m-0 w-full select-none overflow-hidden whitespace-pre font-mono leading-none text-white wordmark [text-shadow:0_0_28px_color-mix(in_srgb,var(--accent)_40%,transparent)]"
+        className="wordmark-face m-0 select-none whitespace-pre leading-none text-white [text-shadow:0_0_28px_color-mix(in_srgb,var(--accent)_40%,transparent)]"
       >
         {FIRST_PAINT}
       </pre>
